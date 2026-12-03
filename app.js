@@ -374,6 +374,7 @@ function loadSharedLink() {
   const encoded = params.get("data");
   const created = Number(params.get("at"));
   if (!encoded && !params.has("at")) return;
+  document.body.classList.add("shared-view");
   if (!encoded || !Number.isSafeInteger(created) || created <= 0 || Date.now() > created + LINK_LIFETIME || created > Date.now() + 60_000) {
     showExpiredLink();
     return;
@@ -393,6 +394,7 @@ function loadSharedLink() {
     elements.editor.addEventListener("submit", (event) => event.preventDefault());
     elements.shareButton.hidden = true;
     activeConfig = config;
+    startSequence(config);
   } catch {
     showExpiredLink();
   }
