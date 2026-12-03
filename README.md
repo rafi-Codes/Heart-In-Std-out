@@ -1,4 +1,4 @@
-# heart in stdout
+# Heart in stdout
 
 A tiny, dependency-free web app for creating a personalized terminal-style love animation.
 
