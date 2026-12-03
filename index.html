@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070b09">
+    <meta name="description" content="Create a custom terminal-style ASCII love animation and share it with someone special.">
+    <title>heart in stdout — make a little magic</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="heart in stdout home">
+          <span class="brand-mark" aria-hidden="true">&lt;3</span>
+          <span>heart<span class="brand-muted">_in_stdout</span></span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> A LITTLE SOMETHING, JUST FOR YOU</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <h1>Make their screen<br><span class="headline-accent">feel something.</span></h1>
+          <p class="intro-copy">A little green rain. A heart made of your words.<br class="desktop-break"> And one question that only they can answer.</p>
+        </section>
+
+        <section class="workspace" aria-label="Create your animation">
+          <form class="editor panel" id="editor">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">YOUR MESSAGE</p>
+                <h2>Make it yours<span class="accent">.</span></h2>
+              </div>
+              <span class="file-tag">love-note.config</span>
+            </div>
+
+            <label for="message">The message after the rain</label>
+            <textarea id="message" name="message" maxlength="240" rows="3" placeholder="I’ve been meaning to tell you something...">I’ve been meaning to tell you something...</textarea>
+            <p class="field-hint">This is the first thing they’ll read. Keep it you.</p>
+
+            <label for="heartText">Fill the heart with</label>
+            <input id="heartText" name="heartText" maxlength="32" value="I LOVE YOU" autocomplete="off">
+            <p class="field-hint">A phrase, a name, or an inside joke. It repeats to make the shape.</p>
+
+            <label for="name">Their name</label>
+            <input id="name" name="name" maxlength="40" placeholder="Someone special" autocomplete="off">
+
+            <div class="form-actions">
+              <button class="button button-primary" id="previewButton" type="submit">
+                <span aria-hidden="true">▶</span> Preview the moment
+              </button>
+              <button class="button button-secondary" id="shareButton" type="button">
+                <span aria-hidden="true">↗</span> Make a share link
+              </button>
+            </div>
+            <div class="share-result" id="shareResult" hidden>
+              <label for="shareUrl">Your link · expires in 24 hours</label>
+              <div class="share-row">
+                <input id="shareUrl" type="text" readonly aria-label="Generated share link">
+                <button class="button button-copy" id="copyButton" type="button">Copy</button>
+              </div>
+              <p class="field-hint" id="copyStatus" aria-live="polite">Anyone with the link can open your animation.</p>
+            </div>
+            <p class="error-message" id="formError" role="alert" hidden></p>
+          </form>
+
+          <section class="preview panel" aria-label="Terminal window preview">
+            <div class="preview-top">
+              <div class="terminal-tab">
+                <span class="terminal-tab-icon" aria-hidden="true">&gt;_</span>
+                <span>Terminal</span>
+                <span class="terminal-tab-close" aria-hidden="true">×</span>
+              </div>
+              <span class="terminal-tab-add" aria-hidden="true">+</span>
+              <span class="preview-label"><span class="status-dot"></span> LIVE PREVIEW</span>
+              <span class="window-controls" aria-hidden="true"><i class="window-minimize"></i><i class="window-maximize"></i><i class="window-close"></i></span>
+            </div>
+            <div class="screen" id="screen">
+              <canvas id="rain" aria-hidden="true"></canvas>
+              <div class="screen-vignette" aria-hidden="true"></div>
+              <div class="screen-content" id="screenContent" aria-live="polite" aria-atomic="true">
+                <div class="idle-content" id="idleContent">
+                  <span class="terminal-prompt">guest@heart:~$</span>
+                  <p class="idle-title">your moment<br>starts here<span class="cursor">_</span></p>
+                  <p class="idle-subtitle">Configure your note, then preview it.</p>
+                </div>
+                <div class="rain-caption" id="rainCaption" hidden>
+                  <span class="terminal-prompt">INITIALIZING FEELINGS...</span>
+                  <p>finding a way to say it<span class="cursor">_</span></p>
+                </div>
+                <div class="reveal-message" id="revealMessage" hidden></div>
+                <svg class="ascii-heart" id="asciiHeart" viewBox="0 0 500 400" aria-hidden="true" hidden>
+                  <defs>
+                    <path id="heartOutlinePath" d="M250 370 C214 338 52 231 52 132 C52 77 94 38 151 38 C197 38 230 104 250 104 C270 104 303 38 349 38 C406 38 448 77 448 132 C448 231 286 338 250 370 Z"></path>
+                  </defs>
+                  <text class="heart-sentence" id="heartSentence">
+                    <textPath id="heartTextPath" href="#heartOutlinePath"></textPath>
+                  </text>
+                </svg>
+                <div class="love-counter" id="loveCounter" hidden>
+                  <div class="love-line" role="img" aria-label="I Love you 3000 &lt;3">
+                    <span class="love-words" aria-hidden="true">I Love you</span>
+                    <span class="counter-number" id="counterNumber" aria-hidden="true">0000</span>
+                    <span class="love-sign" aria-hidden="true">&lt;3</span>
+                  </div>
+                </div>
+                <div class="proposal" id="proposal" hidden>
+                  <span class="proposal-prompt">ONE LAST THING...</span>
+                  <p><span id="proposalLead"></span><br><span class="proposal-accent" id="proposalAccent"></span><span id="proposalTail"></span></p>
+                  <span class="proposal-cursor">_</span>
+                </div>
+                <div class="expired-content" id="expiredContent" hidden>
+                  <span class="terminal-prompt">SESSION_EXPIRED</span>
+                  <p>This little moment has<br>reached its end.</p>
+                </div>
+              </div>
+              <div class="screen-footer" id="screenFooter">
+                <span id="stageLabel">AWAITING INPUT</span>
+                <span>UTF-8 <span class="footer-divider">/</span> 80×24</span>
+              </div>
+            </div>
+            <div class="preview-bottom">
+              <span id="previewHint">Your animation will play here.</span>
+              <button class="text-button" id="replayButton" type="button" hidden>↻ &nbsp;Replay</button>
+            </div>
+          </section>
+        </section>
+        <p class="expiration-note"><span aria-hidden="true">⌁</span> Share links expire after 24 hours. Your note lives only in the link—nothing is stored on a server.</p>
+      </main>
+      <footer class="footer"><span>MADE WITH INTENTION</span><span>NO TRACKING · NO STORAGE · JUST FEELINGS</span></footer>
+    </div>
+  </body>
+</html>
