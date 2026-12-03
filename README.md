@@ -16,7 +16,7 @@ For share links to work for other people, publish the folder on a public static 
 
 ## Share links
 
-The generated link contains the animation settings and its creation time. It stops working 24 hours after it was created. There is no backend or server-side storage; expiration is checked in the browser, so it is suitable for casual sharing rather than security-sensitive access.
+The generated link contains the animation settings and its creation time. Opening a valid link starts the animation automatically in a centered, enlarged terminal view. It stops working 24 hours after it was created. There is no backend or server-side storage; expiration is checked in the browser, so it is suitable for casual sharing rather than security-sensitive access.
 
 ## Animation
 
